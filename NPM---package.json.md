@@ -1,4 +1,4 @@
-## "private"
+## private
 ```
 private: true,
 ```
@@ -48,7 +48,7 @@ You can see from the way this build-scrip is set up that the way you tell webpac
 
 The only reason the start script in this example doesn't have the `--config` parameter is that it uses the `webpack.config.js` (development config) by default if you don't send in a config parameter.
 
-### devDependencies
+## devDependencies
 
 You don't have to add these manually to the `package.json` file as these are added for you when you run the `npm install --save-dev <package-name>` script from the terminal to install the various packages.
 
