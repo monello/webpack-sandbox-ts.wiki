@@ -48,49 +48,60 @@ This doesn't get pushed to the repo, but my aliases are:
 
 `npm init -y`
 
-4. Install `webpack` and `webpack-cli` as `devDependencies`
+4. Install `devDependencies`
 
-`npm install --save-dev webpack webpack-cli`
+`npm install --save-dev webpack webpack-cli webpack-dev-server typescript ts-loader html-webpack-plugin`
 
-5. Install `typescript` and `ts-loader` as `devDependencies`
-
-`npm install --save-dev typescript ts-loader`
-
-6. Add a `.gitignore` file in the root directory and add the the following in it so long:
+5. Add a `.gitignore` file in the root directory and add the following in it so long:
 
 ```
 node_modules
 package-lock.json
 ```
 
-7. Initialize the TypeScript compiler. This will create a `tsconfig.json` file
+6. Initialize the TypeScript compiler. This will create a `tsconfig.json` file
 
 `tsc --init`
 
-8. Open the `tsconfig.json` file.
-   A few settings will already be set, but check that the follow is also set:
+7. Open the `tsconfig.json` file.
+   A few settings will already be set, but check that the following are set:
+```
+{
+    "compilerOptions": {
+        "target": "es2016",
+        "module": "commonjs",
+        "moduleResolution": "node",
+        "allowJs": true,
+        "sourceMap": true,
+        "outDir": "./dist",
+        "removeComments": true,
+        "noEmitOnError": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
+        "noImplicitAny": true,
+        "skipLibCheck": true
+    },
+    "exclude": [
+        "node_modules"
+    ]
+}
 
-    - `"rootDir": "./src"`
-    - `"sourceMap": true`
-    - `"outDir": "./dist"`
-    - `"noEmitOnError": true`
-    - `"strict": true`
+```
 
-9. Install a dev server (which will later be replaced by a webpack verion) called `lite-server`
-
-`npm install --save-dev lite-server`
-
-10. Update the `package.json` file to set `lite-server` to be used when you run `npm start`
+8. Update the `package.json` file to set `lite-server` to be used when you run `npm start`
 
 ```
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "lite-server"
-  },
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "start": "webpack serve --open",
+        "watch": "webpack --watch",
+        "build": "webpack --config webpack.config.prod.js"
+    },
 ```
 
-11. Add an `index.html` file in the root dir, and add something in it so view in the browser
-12. Run `npm start` to test `lite-server` and it should automatically open this app in the browser and display whatever you added in the `index.html`.
+9. Add an `index.html` file in the `./src` dir, and add something in it so view in the browser
+10. Run `npm start` to test `webpack-dev-server` and it should automatically open this app in the browser and display whatever you added in the `index.html`.
     -   Change and save what you display in the HTML file and you should see the browser auto-reload and see you update
 
 Now would be a good time to do an initial commit for the project.
