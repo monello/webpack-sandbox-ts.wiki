@@ -103,4 +103,6 @@ package-lock.json
 10. Run `npm start` to test `webpack-dev-server` and it should automatically open this app in the browser and display whatever you added in the `index.html`.
     -   Change and save what you display in the HTML file and you should see the browser auto-reload and see you update
 
+## Set-up ready
+
 Now would be a good time to do an initial commit for the project.
