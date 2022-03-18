@@ -86,7 +86,6 @@ package-lock.json
         "node_modules"
     ]
 }
-
 ```
 
 8. Update the `package.json` file to set `lite-server` to be used when you run `npm start`
