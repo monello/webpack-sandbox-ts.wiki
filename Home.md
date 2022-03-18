@@ -103,6 +103,87 @@ dist
 9. Add an `index.html` file in the `./src` dir, and add something in it so view in the browser
 10. Run `npm start` to test `webpack-dev-server` and it should automatically open this app in the browser and display whatever you added in the `index.html`.
     -   Change and save what you display in the HTML file and you should see the browser auto-reload and see you update
+11. Create the Development WebPack config file
+    1. `/webpack.config.js`
+    2. Add the following content:
+```
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+module.exports = {
+    mode: "development",
+    entry: './src/index.ts',
+    module: {
+        rules: [
+            {
+                test: /\.tsx?$/,
+                use: 'ts-loader',
+                exclude: /node_modules/,
+            },
+        ],
+    },
+    resolve: {
+        extensions: ['.tsx', '.ts', '.js'],
+    },
+    output: {
+        filename: 'bundle.js',
+        path: path.resolve(__dirname, 'dist'),
+        clean: true
+    },
+    devtool: 'inline-source-map',
+    devServer: {
+        static: './dist',
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            hash: true,
+            title: 'Webpack TypeScript Setup',
+            myPageHeader: 'Hello World - using "webpack.config.js"',
+            template: './src/index.html'
+        }),
+    ],
+};
+```
+11. Create the Production WebPack config file
+    1. `/webpack.config.prod.js`
+    2. Add the following content:
+```
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+module.exports = {
+    mode: "production",
+    entry: './src/index.ts',
+    module: {
+        rules: [
+            {
+                test: /\.tsx?$/,
+                use: 'ts-loader',
+                exclude: /node_modules/,
+            },
+        ],
+    },
+    resolve: {
+        extensions: ['.tsx', '.ts', '.js'],
+    },
+    output: {
+        filename: 'bundle.js',
+        path: path.resolve(__dirname, 'dist'),
+        clean: true
+    },
+    devServer: {
+        static: './dist',
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            hash: true,
+            title: 'Webpack TypeScript Setup',
+            myPageHeader: 'Hello World - using "webpack.config.prod.js"',
+            template: './src/index.html'
+        }),
+    ],
+};
+```
 
 ## Set-up ready
 
