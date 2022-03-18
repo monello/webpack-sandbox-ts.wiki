@@ -1,6 +1,3 @@
-Okay I'm going to try and make sense of what I learned here.
-
-
 ## Prep (optional)
 
 1. Updated my `.git/gitconfig` and added my usual command aliases to work quicker with git.
