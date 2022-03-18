@@ -89,7 +89,7 @@ dist
 }
 ```
 
-8. Update the `package.json` file to set `lite-server` to be used when you run `npm start`
+8. Update the `package.json` file to set up the npm run scripts
 
 ```
   "scripts": {
