@@ -57,6 +57,7 @@ This doesn't get pushed to the repo, but my aliases are:
 ```
 node_modules
 package-lock.json
+dist
 ```
 
 6. Initialize the TypeScript compiler. This will create a `tsconfig.json` file
