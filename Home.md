@@ -39,20 +39,11 @@ This doesn't get pushed to the repo, but my aliases are:
 
 ## Setup - From Scratch
 
+### Git Repo
 1. Create a new repo on Github
 2. Checkout the repo
    eg. `git clone git@github.com:monello/new-repo-name-goes-here.git`
-
-3. Initialize `npm` - to create the `package.json` file.
-   The `-y` flag means "_Yes, set up the `package.json` with default values and don't ask all the set-up questions_"
-
-`npm init -y`
-
-4. Install `devDependencies`
-
-`npm install --save-dev webpack webpack-cli webpack-dev-server typescript ts-loader html-webpack-plugin`
-
-5. Add a `.gitignore` file in the root directory and add the following in it so long:
+3. Add a `.gitignore` file in the root directory and add the following in it so long:
 
 ```
 node_modules
@@ -60,12 +51,33 @@ package-lock.json
 dist
 ```
 
-6. Initialize the TypeScript compiler. This will create a `tsconfig.json` file
+### NPM - package.json
+1. Initialize `npm` - to create the `package.json` file.
+   The `-y` flag means "_Yes, set up the `package.json` with default values and don't ask all the set-up questions_"
+
+`npm init -y`
+
+2. Add some NPM run scripts
+```
+  "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "start": "webpack serve --open",
+        "watch": "webpack --watch",
+        "build": "webpack --config webpack.config.prod.js"
+    },
+```
+
+3. Install `devDependencies`
+
+`npm install --save-dev webpack webpack-cli webpack-dev-server typescript ts-loader html-webpack-plugin`
+
+### TypeScript Setup
+
+1. Initialize the TypeScript compiler. This will create a `tsconfig.json` file
 
 `tsc --init`
 
-7. Open the `tsconfig.json` file.
-   A few settings will already be set, but check that the following are set:
+2. Open the `tsconfig.json` file. Set at least the following:
 ```
 {
     "compilerOptions": {
@@ -89,23 +101,12 @@ dist
 }
 ```
 
-8. Update the `package.json` file to set up the npm run scripts
+### WebPack Setup
 
-```
-  "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
-        "start": "webpack serve --open",
-        "watch": "webpack --watch",
-        "build": "webpack --config webpack.config.prod.js"
-    },
-```
-
-9. Add an `index.html` file in the `./src` dir, and add something in it so view in the browser
-10. Run `npm start` to test `webpack-dev-server` and it should automatically open this app in the browser and display whatever you added in the `index.html`.
-    -   Change and save what you display in the HTML file and you should see the browser auto-reload and see you update
-11. Create the Development WebPack config file
+1. Create the Development WebPack config file
     1. `/webpack.config.js`
     2. Add the following content:
+
 ```
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
@@ -144,7 +145,7 @@ module.exports = {
     ],
 };
 ```
-11. Create the Production WebPack config file
+2. Create the Production WebPack config file
     1. `/webpack.config.prod.js`
     2. Add the following content:
 ```
@@ -184,6 +185,13 @@ module.exports = {
     ],
 };
 ```
+
+
+### Test the Setup
+
+1. Add an `index.html` file in the `./src` dir, and add something in it so view in the browser
+2. Run `npm start` to test `webpack-dev-server` and it should automatically open this app in the browser and display whatever you added in the `index.html`.
+    - Change and save what you display in the HTML file and you should see the browser auto-reload and see you update
 
 ## Set-up ready
 
