@@ -2,7 +2,7 @@
 
 1. Updated my `.git/gitconfig` and added my usual command aliases to work quicker with git.
 
-```
+```bash
 git config --global alias.st status
 git config --global alias.co checkout
 git config --global alias.ci commit
@@ -11,7 +11,7 @@ git config --global alias.br branch
 
 This doesn't get pushed to the repo, but my aliases are:
 
-```
+```yaml
 [alias]
     st = status
     co = checkout
@@ -55,7 +55,7 @@ dist
 `npm init -y`
 
 2. Add some NPM run scripts
-```
+```json
   "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
         "start": "webpack serve --open",
@@ -75,7 +75,7 @@ dist
 `tsc --init`
 
 2. Open the `tsconfig.json` file. Set at least the following:
-```
+```json
 {
     "compilerOptions": {
         "target": "es2016",
@@ -104,7 +104,7 @@ dist
     1. `/webpack.config.js`
     2. Add the following content:
 
-```
+```javascript
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
@@ -145,7 +145,7 @@ module.exports = {
 2. Create the Production WebPack config file
     1. `/webpack.config.prod.js`
     2. Add the following content:
-```
+```javascript
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
