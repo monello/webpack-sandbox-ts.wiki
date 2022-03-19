@@ -1,3 +1,38 @@
+```json
+{
+    "name": "webpack-sandbox-ts",
+    "version": "1.0.0",
+    "description": "Just roughly following the \"Getting Started\" section here: https://webpack.js.org/guides/getting-started/",
+    "private": true,
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "start": "webpack serve --open",
+        "watch": "webpack --watch",
+        "build": "webpack --config webpack.config.prod.js"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/monello/webpack-sandbox.git"
+    },
+    "keywords": [],
+    "author": "Morne Louw",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/monello/webpack-sandbox/issues"
+    },
+    "homepage": "https://github.com/monello/webpack-sandbox#readme",
+    "devDependencies": {
+        "html-webpack-plugin": "^5.5.0",
+        "ts-loader": "^9.2.8",
+        "typescript": "^4.6.2",
+        "webpack": "^5.70.0",
+        "webpack-cli": "^4.9.2",
+        "webpack-dev-server": "^4.7.4"
+    }
+}
+```
+
+
 ## private
 ```
 private: true,
