@@ -1,6 +1,11 @@
-https://webpack.js.org/configuration/
-https://createapp.dev/webpack
-https://createapp.dev/webpack-course
+### Resources
+
+* https://webpack.js.org/configuration/
+* https://createapp.dev/webpack
+* https://createapp.dev/webpack-course
+
+
+### Webpack development config
 
 ```javascript
 const path = require('path');
